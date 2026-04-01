@@ -22,7 +22,7 @@ class LLMHelper:
 
     def __init__(
         self,
-        model_name: str = "openai/gpt-oss-120b",
+        model_name: str = "llama-3.3-70b-versatile",
         temperature: float = 0.2,
         cache_path: str = "anything/llm_cache.json",
     ) -> None:

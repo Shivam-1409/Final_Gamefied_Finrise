@@ -1,0 +1,475 @@
+{
+  "c-43ab6fd0": {
+    "concept_name": "Medium of Exchange",
+    "steps": [
+      {
+        "step_no": 1,
+        "questions": [
+          {
+            "question": "A local farmer's market is considering using a new token as a medium of exchange. What are the key factors that would influence the market's decision to adopt this token, and how would it impact the efficiency of transactions?",
+            "answer": "Acceptance by both parties, divisibility, and stability"
+          },
+          {
+            "question": "How might the introduction of a new medium of exchange affect the way vendors at the market price their goods, and what are the potential benefits and drawbacks of this change?",
+            "answer": "Simplified pricing, increased competition, and potential for price volatility"
+          }
+        ]
+      },
+      {
+        "step_no": 2,
+        "questions": [
+          {
+            "question": "A small island nation is experiencing high inflation, and its currency is rapidly losing value. How might the government's decision to introduce a new, more stable medium of exchange impact the island's economy, and what are the potential challenges of implementing this change?",
+            "answer": "Increased stability, reduced inflation, and potential for increased trust in the currency"
+          },
+          {
+            "question": "What role might a central bank play in maintaining the stability of a medium of exchange, and how might its actions impact the overall health of the economy?",
+            "answer": "Regulating money supply, setting interest rates, and maintaining currency stability"
+          }
+        ]
+      },
+      {
+        "step_no": 3,
+        "questions": [
+          {
+            "question": "Some economists argue that the stability of a medium of exchange is not crucial for economic transactions, as long as it is widely accepted. What are the potential flaws in this argument, and how might it lead to economic instability?",
+            "answer": "Ignores the importance of trust and stability in facilitating transactions and maintaining economic growth"
+          },
+          {
+            "question": "How might the misconception that money always acts as a common measure of value among different goods and services lead to poor decision-making in economic transactions, and what are the potential consequences of this misconception?",
+            "answer": "Ignores the potential for differences in value perception and market fluctuations, leading to inefficient exchanges and potential economic losses"
+          }
+        ]
+      },
+      {
+        "step_no": 4,
+        "questions": [
+          {
+            "question": "A company is considering using a digital token as a medium of exchange for international transactions. How might the principles of a medium of exchange apply in this context, and what factors should the company consider when evaluating the potential benefits and drawbacks of using this token?",
+            "answer": "Acceptance, divisibility, stability, and regulatory compliance"
+          },
+          {
+            "question": "What role might a digital medium of exchange play in facilitating economic transactions in a country with a fragile financial system, and how might it impact the overall stability of the economy?",
+            "answer": "Increased access to financial services, reduced transaction costs, and potential for increased economic stability"
+          },
+          {
+            "question": "How might the use of a digital medium of exchange in a cross-border transaction impact the way companies approach international trade, and what are the potential benefits and challenges of using this type of medium of exchange in this context?",
+            "answer": "Increased efficiency, reduced transaction costs, and potential for increased complexity in regulatory compliance"
+          }
+        ]
+      }
+    ],
+    "ui_steps": [
+      {
+        "step_no": 1,
+        "ui_type": "signal_noise",
+        "game_title": "Signal vs Noise",
+        "rounds": [
+          {
+            "round_no": 1,
+            "question": "A local farmer's market is considering using a new token as a medium of exchange. What are the key factors that would influence the market's decision to adopt this token, and how would it impact the efficiency of transactions?",
+            "cards": [
+              {
+                "text": "Acceptance by both parties",
+                "is_signal": true,
+                "rationale": "Key factor for medium of exchange adoption"
+              },
+              {
+                "text": "Government regulation",
+                "is_signal": false,
+                "rationale": "Not directly related to market decision"
+              },
+              {
+                "text": "Divisibility",
+                "is_signal": true,
+                "rationale": "Important for efficient transactions"
+              },
+              {
+                "text": "Market trends",
+                "is_signal": false,
+                "rationale": "Not directly related to medium of exchange adoption"
+              },
+              {
+                "text": "Stability",
+                "is_signal": true,
+                "rationale": "Crucial for maintaining trust in the medium of exchange"
+              },
+              {
+                "text": "Competition",
+                "is_signal": false,
+                "rationale": "Not directly related to key factors for adoption"
+              }
+            ]
+          },
+          {
+            "round_no": 2,
+            "question": "How might the introduction of a new medium of exchange affect the way vendors at the market price their goods, and what are the potential benefits and drawbacks of this change?",
+            "cards": [
+              {
+                "text": "Simplified pricing",
+                "is_signal": true,
+                "rationale": "Benefit of new medium of exchange"
+              },
+              {
+                "text": "Increased competition",
+                "is_signal": true,
+                "rationale": "Potential outcome of new medium of exchange"
+              },
+              {
+                "text": "Price volatility",
+                "is_signal": true,
+                "rationale": "Potential drawback of new medium of exchange"
+              },
+              {
+                "text": "Government intervention",
+                "is_signal": false,
+                "rationale": "Not directly related to vendor pricing"
+              },
+              {
+                "text": "Market fluctuations",
+                "is_signal": false,
+                "rationale": "Not directly related to medium of exchange introduction"
+              },
+              {
+                "text": "Consumer behavior",
+                "is_signal": false,
+                "rationale": "Not directly related to vendor pricing"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "step_no": 2,
+        "ui_type": "ladder",
+        "game_title": "Complete the Ladder",
+        "rounds": [
+          {
+            "round_no": 1,
+            "prompt": "A small island nation is experiencing high inflation, and its currency is rapidly losing value. How might the government's decision to introduce a new, more stable medium of exchange impact the island's economy?",
+            "fixed": [
+              "High inflation",
+              "New medium of exchange"
+            ],
+            "slots": 3,
+            "pieces": [
+              {
+                "id": "p1",
+                "text": "Increased stability"
+              },
+              {
+                "id": "p2",
+                "text": "Reduced inflation"
+              },
+              {
+                "id": "p3",
+                "text": "Improved economic growth"
+              },
+              {
+                "id": "p4",
+                "text": "Government control"
+              },
+              {
+                "id": "p5",
+                "text": "Market fluctuations"
+              }
+            ],
+            "answer": [
+              "p1",
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "round_no": 2,
+            "prompt": "What role might a central bank play in maintaining the stability of a medium of exchange, and how might its actions impact the overall health of the economy?",
+            "fixed": [
+              "Central bank",
+              "Medium of exchange"
+            ],
+            "slots": 3,
+            "pieces": [
+              {
+                "id": "p1",
+                "text": "Regulating money supply"
+              },
+              {
+                "id": "p2",
+                "text": "Setting interest rates"
+              },
+              {
+                "id": "p3",
+                "text": "Maintaining currency stability"
+              },
+              {
+                "id": "p4",
+                "text": "Government intervention"
+              },
+              {
+                "id": "p5",
+                "text": "Market trends"
+              }
+            ],
+            "answer": [
+              "p1",
+              "p2",
+              "p3"
+            ]
+          }
+        ]
+      },
+      {
+        "step_no": 3,
+        "ui_type": "swipe",
+        "game_title": "Fact or Friction",
+        "cards": [
+          {
+            "text": "The stability of a medium of exchange is crucial for economic transactions.",
+            "is_fact": true,
+            "rationale": "Maintains trust and facilitates transactions"
+          },
+          {
+            "text": "A medium of exchange must be widely accepted to be effective.",
+            "is_fact": true,
+            "rationale": "Key characteristic of a medium of exchange"
+          },
+          {
+            "text": "The value of a medium of exchange is determined by government decree.",
+            "is_fact": false,
+            "rationale": "Value is determined by market forces"
+          },
+          {
+            "text": "A medium of exchange can be anything that is widely accepted.",
+            "is_fact": false,
+            "rationale": "Must have certain characteristics, such as divisibility and stability"
+          },
+          {
+            "text": "The stability of a medium of exchange is not important for economic growth.",
+            "is_fact": false,
+            "rationale": "Stability is crucial for maintaining trust and facilitating transactions"
+          },
+          {
+            "text": "A medium of exchange must be backed by a physical commodity to be effective.",
+            "is_fact": false,
+            "rationale": "Not necessary for a medium of exchange to be effective"
+          }
+        ]
+      },
+      {
+        "step_no": 4,
+        "ui_type": "case_strategy",
+        "ui_questions": [
+          {
+            "prompt": "A company is considering using a digital token as a medium of exchange for international transactions. What factors should the company consider when evaluating the potential benefits and drawbacks of using this token?",
+            "strategies": [
+              "Assess the token's acceptance and stability",
+              "Evaluate the regulatory compliance of the token",
+              "Consider the potential for price volatility",
+              "Ignore the potential risks and adopt the token immediately"
+            ],
+            "answer": "Assess the token's acceptance and stability"
+          },
+          {
+            "prompt": "What role might a digital medium of exchange play in facilitating economic transactions in a country with a fragile financial system?",
+            "strategies": [
+              "Increase access to financial services",
+              "Reduce transaction costs",
+              "Improve the stability of the financial system",
+              "Replace the existing financial system entirely"
+            ],
+            "answer": "Increase access to financial services"
+          },
+          {
+            "prompt": "How might the use of a digital medium of exchange in a cross-border transaction impact the way companies approach international trade?",
+            "strategies": [
+              "Increase efficiency and reduce transaction costs",
+              "Improve the security and transparency of transactions",
+              "Enhance the complexity of regulatory compliance",
+              "Reduce the need for international trade agreements"
+            ],
+            "answer": "Increase efficiency and reduce transaction costs"
+          }
+        ]
+      }
+    ],
+    "cached_at_utc": "2026-04-01T18:50:07.400193+00:00"
+  },
+  "c-169f4ca4": {
+    "concept_name": "Government Account at Central Bank",
+    "steps": [
+      {
+        "step_no": 1,
+        "questions": [
+          {
+            "question": "A new government official is tasked with managing the country's finances. What should be their first step to ensure transparency and accountability in government spending?",
+            "answer": "Review the Government Account at Central Bank"
+          },
+          {
+            "question": "How can a government ensure that all its transactions are properly recorded and monitored?",
+            "answer": "By using the Government Account at Central Bank"
+          }
+        ]
+      },
+      {
+        "step_no": 2,
+        "questions": [
+          {
+            "question": "Suppose a government agency wants to make a large purchase without recording it in the Government Account. What law would be violated if they proceed with this action?",
+            "answer": "The law requiring all government funds and transactions to be recorded in the Government Account"
+          },
+          {
+            "question": "A government is considering implementing a new fiscal policy. How might the Government Account at Central Bank be affected by this policy?",
+            "answer": "The Government Account would need to be adjusted to reflect the new policy"
+          }
+        ]
+      },
+      {
+        "step_no": 3,
+        "questions": [
+          {
+            "question": "Some government officials believe that the Government Account can operate without oversight from the central bank. What is the main flaw in this thinking?",
+            "answer": "It would compromise transparency and accountability"
+          },
+          {
+            "question": "A government accountant assumes that the Government Account is not subject to monetary policy decisions. What misconception are they falling into?",
+            "answer": "The idea that the Government Account is independent of monetary policy"
+          }
+        ]
+      },
+      {
+        "step_no": 4,
+        "questions": [
+          {
+            "question": "A small town's government is managing its own finances independently, without using a central bank. What risks might they be exposing themselves to by not using a Government Account at Central Bank?",
+            "answer": "Lack of transparency, inaccurate recording of transactions, and insufficient oversight"
+          },
+          {
+            "question": "Suppose a country is transitioning to a new economic system. How might they apply the concept of a Government Account at Central Bank to ensure a smooth transition?",
+            "answer": "By using the account to monitor and record all government transactions during the transition"
+          }
+        ]
+      }
+    ],
+    "ui_steps": [
+      {
+        "step_no": 1,
+        "ui_type": "matching",
+        "ui_questions": [
+          {
+            "prompt": "Match the government official's task with the appropriate action to ensure transparency and accountability in government spending.",
+            "ui_type": "matching",
+            "left": [
+              "Ensuring transparency and accountability in government spending",
+              "Recording and monitoring government transactions"
+            ],
+            "right": [
+              "Reviewing the Government Account at Central Bank",
+              "Using the Government Account at Central Bank"
+            ],
+            "answer": [
+              {
+                "left": "Ensuring transparency and accountability in government spending",
+                "right": "Reviewing the Government Account at Central Bank"
+              },
+              {
+                "left": "Recording and monitoring government transactions",
+                "right": "Using the Government Account at Central Bank"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "step_no": 2,
+        "ui_type": "fill_in",
+        "ui_questions": [
+          {
+            "prompt": "If a government agency makes a large purchase without recording it in the Government Account, it would violate the law requiring all government funds and transactions to be recorded in the ___",
+            "ui_type": "fill_in",
+            "template": "the law requiring all government funds and transactions to be recorded in the ___",
+            "blanks": [
+              "Government Account"
+            ],
+            "answer": [
+              "Government Account"
+            ]
+          },
+          {
+            "prompt": "The implementation of a new fiscal policy by a government would likely require the ___ to be adjusted to reflect the changes in government spending and revenue",
+            "ui_type": "fill_in",
+            "template": "the ___ to be adjusted to reflect the changes in government spending and revenue",
+            "blanks": [
+              "Government Account"
+            ],
+            "answer": [
+              "Government Account"
+            ]
+          }
+        ]
+      },
+      {
+        "step_no": 3,
+        "ui_type": "mcq",
+        "ui_questions": [
+          {
+            "prompt": "Some government officials believe that the Government Account can operate without oversight from the central bank. What is the main flaw in this thinking?",
+            "ui_type": "mcq",
+            "options": [
+              "It would compromise transparency and accountability",
+              "It would increase the government's borrowing capacity",
+              "It would reduce the government's spending power",
+              "It would have no impact on the government's financial operations"
+            ],
+            "answer": "It would compromise transparency and accountability"
+          },
+          {
+            "prompt": "A government accountant assumes that the Government Account is not subject to monetary policy decisions. What misconception are they falling into?",
+            "ui_type": "mcq",
+            "options": [
+              "The idea that the Government Account is independent of monetary policy",
+              "The idea that the Government Account is only subject to fiscal policy",
+              "The idea that the Government Account is not affected by economic conditions",
+              "The idea that the Government Account is only used for emergency funding"
+            ],
+            "answer": "The idea that the Government Account is independent of monetary policy"
+          }
+        ]
+      },
+      {
+        "step_no": 4,
+        "ui_type": "sorting",
+        "ui_questions": [
+          {
+            "prompt": "Sort the following risks in a logical order that a small town's government might face when managing its finances independently without using a central bank:",
+            "ui_type": "sorting",
+            "items": [
+              "Inaccurate recording of transactions",
+              "Insufficient oversight",
+              "Lack of transparency"
+            ],
+            "answer": [
+              "Lack of transparency",
+              "Inaccurate recording of transactions",
+              "Insufficient oversight"
+            ]
+          },
+          {
+            "prompt": "Arrange the steps to apply the concept of a Government Account at Central Bank for a smooth economic transition in the following order:",
+            "ui_type": "sorting",
+            "items": [
+              "Monitor government transactions",
+              "Record all transactions",
+              "Set up the Government Account at Central Bank"
+            ],
+            "answer": [
+              "Set up the Government Account at Central Bank",
+              "Record all transactions",
+              "Monitor government transactions"
+            ]
+          }
+        ]
+      }
+    ],
+    "cached_at_utc": "2026-03-20T16:29:33.651758+00:00"
+  }
+}

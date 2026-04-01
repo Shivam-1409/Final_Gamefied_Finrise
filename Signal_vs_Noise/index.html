@@ -1,0 +1,1362 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signal vs Noise</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spectral:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f7f7fb;
+        --panel: #ffffff;
+        --panel-2: #f0f3f9;
+        --text: #1b1f2a;
+        --muted: #5f6b7a;
+        --accent: #2da87b;
+        --accent-2: #e0a13a;
+        --danger: #d85353;
+        --border: #d9e0ea;
+        --glow: 0 10px 30px rgba(45, 168, 123, 0.25);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+        background: radial-gradient(900px 600px at 10% -10%, #e6edf7, transparent 60%),
+          radial-gradient(900px 600px at 90% 10%, #f6eadf, transparent 55%),
+          var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      .noise {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.05;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.5'/></svg>");
+        mix-blend-mode: soft-light;
+      }
+
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 32px 20px 60px;
+      }
+
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .title {
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+      }
+
+      .subtitle {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 6px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .stats {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .control-panel {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px 14px;
+      }
+
+      .control-group {
+        display: grid;
+        gap: 6px;
+        min-width: 220px;
+      }
+
+      .control-group label {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .control-panel select {
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: #ffffff;
+        font-size: 14px;
+      }
+
+      .control-check {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .status {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .stat {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        padding: 10px 14px;
+        border-radius: 12px;
+        min-width: 110px;
+      }
+
+      .stat span {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .stat strong {
+        font-size: 18px;
+      }
+
+      .question {
+        background: linear-gradient(135deg, #ffffff, #f7f9fc);
+        border: 1px solid var(--border);
+        padding: 16px 18px;
+        border-radius: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 22px;
+        box-shadow: 0 10px 30px rgba(16, 24, 40, 0.08);
+      }
+
+      .question h2 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .hint {
+        font-family: "Spectral", serif;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+      }
+
+      .card {
+        background: #fffdf8;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px 18px;
+        min-height: 120px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+      }
+
+      .card.selected {
+        border-color: var(--accent);
+        transform: translateY(-10px) rotate(-1deg) scale(1.02);
+        box-shadow: var(--glow);
+      }
+
+      .card .text {
+        font-size: 15px;
+        font-weight: 500;
+      }
+
+      .card.correct {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(45, 168, 123, 0.35);
+      }
+
+      .card.wrong {
+        border-color: var(--danger);
+        box-shadow: 0 0 0 2px rgba(216, 83, 83, 0.35);
+      }
+
+      .controls {
+        margin-top: 20px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      button {
+        background: var(--accent);
+        color: #0b0e12;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s ease, filter 0.2s ease;
+      }
+
+      button.secondary {
+        background: var(--panel-2);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.05);
+      }
+
+      .footer {
+        margin-top: 30px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .result {
+        margin-top: 10px;
+        font-size: 14px;
+      }
+
+      .result strong {
+        color: var(--accent);
+      }
+
+      .section {
+        transition: opacity 0.3s ease;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .ladder-wrap {
+        margin-top: 28px;
+      }
+
+      .ladder-board {
+        position: relative;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 24px 60px;
+        box-shadow: 0 12px 30px rgba(16, 24, 40, 0.12);
+      }
+
+      .ladder-board::before,
+      .ladder-board::after {
+        content: "";
+        position: absolute;
+        top: 16px;
+        bottom: 16px;
+        width: 6px;
+        border-radius: 8px;
+        background: #d8dee7;
+      }
+
+      .ladder-board::before {
+        left: 24px;
+      }
+
+      .ladder-board::after {
+        right: 24px;
+      }
+
+      .rungs {
+        display: grid;
+        gap: 12px;
+      }
+
+      .rung {
+        background: #fdfdfd;
+        border: 1px dashed #cfd6e0;
+        border-radius: 12px;
+        padding: 12px 16px;
+        min-height: 52px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+      }
+
+      .rung.fixed {
+        border-style: solid;
+        background: #f2f6fb;
+        font-weight: 600;
+      }
+
+      .rung.dropzone {
+        background: #fffaf0;
+      }
+
+      .rung.filled {
+        border-style: solid;
+        background: #f9fff7;
+      }
+
+      .pieces {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+      }
+
+      .piece {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 14px;
+        cursor: grab;
+        box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+      }
+
+      .piece.dragging {
+        opacity: 0.6;
+      }
+
+      .swipe-wrap {
+        margin-top: 24px;
+        display: grid;
+        gap: 16px;
+      }
+
+      .swipe-card {
+        background: #ffffff;
+        border: 2px solid var(--border);
+        border-radius: 18px;
+        padding: 22px;
+        min-height: 160px;
+        display: grid;
+        gap: 10px;
+        box-shadow: 0 16px 30px rgba(15, 23, 42, 0.12);
+        transition: transform 0.2s ease, border 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .swipe-card.accept {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(45, 168, 123, 0.35);
+        transform: translateX(10px) rotate(1deg);
+      }
+
+      .swipe-card.reject {
+        border-color: var(--danger);
+        box-shadow: 0 0 0 2px rgba(216, 83, 83, 0.35);
+        transform: translateX(-10px) rotate(-1deg);
+      }
+
+      .swipe-label {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.2px;
+      }
+
+      .swipe-text {
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .swipe-controls {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .swipe-score {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .swipe-result {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .case-wrap {
+        margin-top: 24px;
+        display: grid;
+        gap: 16px;
+      }
+
+      .case-card {
+        background: #ffffff;
+        border: 2px solid var(--border);
+        border-radius: 18px;
+        padding: 22px;
+        min-height: 160px;
+        display: grid;
+        gap: 10px;
+        box-shadow: 0 16px 30px rgba(15, 23, 42, 0.12);
+        transition: transform 0.2s ease, border 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .case-card.accept {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(45, 168, 123, 0.35);
+        transform: translateX(10px) rotate(1deg);
+      }
+
+      .case-card.reject {
+        border-color: var(--danger);
+        box-shadow: 0 0 0 2px rgba(216, 83, 83, 0.35);
+        transform: translateX(-10px) rotate(-1deg);
+      }
+
+      .case-label {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.2px;
+      }
+
+      .case-text {
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .case-controls {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .case-score {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .case-result {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .strategy-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+
+      .strategy-card {
+        background: #fffdf8;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 16px;
+        min-height: 90px;
+        display: flex;
+        align-items: center;
+        font-size: 14px;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease;
+        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+      }
+
+      .strategy-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+      }
+
+      .strategy-card.selected {
+        border-color: var(--accent-2);
+        box-shadow: 0 0 0 2px rgba(224, 161, 58, 0.35);
+      }
+
+      .strategy-card.correct {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(45, 168, 123, 0.35);
+      }
+
+      .strategy-card.wrong {
+        border-color: var(--danger);
+        box-shadow: 0 0 0 2px rgba(216, 83, 83, 0.35);
+      }
+
+      @media (max-width: 700px) {
+        .title {
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="noise"></div>
+    <div class="wrap">
+      <div class="control-panel">
+        <div class="control-group">
+          <label for="concept-input">Concept ID</label>
+          <input id="concept-input" type="text" placeholder="e.g. c-43ab6fd0" />
+        </div>
+        <button id="load-content">Generate Content</button>
+        <label class="control-check">
+          <input type="checkbox" id="force-refresh" />
+          Force refresh
+        </label>
+        <span class="status hidden" id="status-text"></span>
+      </div>
+
+      <div id="game-shell" class="hidden">
+      <header>
+        <div>
+          <div class="title" id="game-title">Signal vs Noise</div>
+          <div class="subtitle" id="game-subtitle">Pick the signals. Ignore the noise.</div>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <span>Round</span>
+            <strong id="round">1</strong>
+          </div>
+          <div class="stat">
+            <span>Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="stat">
+            <span>Streak</span>
+            <strong id="streak">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <section id="signal-section" class="section">
+  <section class="question">
+    <div class="badge">Signal vs Noise · Concept Scan</div>
+    <h2 id="question"></h2>
+    <div class="hint" id="hint"></div>
+  </section>
+
+  <section class="cards" id="cards"></section>
+
+  <div class="controls">
+    <button id="check">Check Signals</button>
+    <button id="next" class="secondary">Next Round</button>
+    <button id="reset" class="secondary">Reset</button>
+    <button id="goto-ladder" class="secondary">Next Section</button>
+  </div>
+
+  <div class="result" id="result"></div>
+  <div class="footer">Tip: Select 2–3 cards that truly match the concept.</div>
+</section>
+
+<section id="ladder-section" class="section hidden">
+  <section class="question">
+    <div class="badge">Complete the Ladder · Logic Flow</div>
+    <h2 id="ladder-question"></h2>
+    <div class="hint" id="ladder-hint"></div>
+  </section>
+
+  <div class="ladder-wrap">
+    <div class="ladder-board">
+      <div class="rungs" id="ladder-rungs"></div>
+    </div>
+
+    <div class="pieces" id="ladder-pieces"></div>
+  </div>
+
+  <div class="controls">
+    <button id="check-ladder">Check Ladder</button>
+    <button id="reset-ladder" class="secondary">Reset Ladder</button>
+    <button id="goto-swipe" class="secondary">Next Section</button>
+    <button id="back-signal" class="secondary">Back to Signal vs Noise</button>
+  </div>
+
+  <div class="result" id="ladder-result"></div>
+  <div class="footer">Tip: Drag three correct rungs to complete the flow.</div>
+</section>
+
+<section id="swipe-section" class="section hidden">
+  <section class="question">
+    <div class="badge">Fact or Friction · Swipe Test</div>
+    <h2>Is this a solid fact or a friction claim?</h2>
+    <div class="hint">Swipe right to accept, swipe left to reject.</div>
+  </section>
+
+  <div class="swipe-wrap">
+    <div class="swipe-card" id="swipe-card">
+      <div class="swipe-label" id="swipe-label"></div>
+      <div class="swipe-text" id="swipe-text"></div>
+    </div>
+
+    <div class="swipe-controls">
+      <button id="swipe-accept">Swipe Right · Fact</button>
+      <button id="swipe-reject" class="secondary">Swipe Left · Friction</button>
+      <button id="goto-case" class="secondary">Next Section</button>
+      <button id="swipe-reset" class="secondary">Restart Facts</button>
+      <button id="back-swipe" class="secondary">Back to Swipe</button>
+    </div>
+
+    <div class="swipe-score" id="swipe-score"></div>
+    <div class="swipe-result" id="swipe-result"></div>
+  </div>
+
+  <div class="footer">Tip: Trust the reasoning, not the tone.</div>
+</section>
+
+<section id="case-section" class="section hidden">
+  <section class="question">
+    <div class="badge">Case Strategy · Decision Pick</div>
+    <h2 id="case-title"></h2>
+    <div class="hint" id="case-hint"></div>
+  </section>
+
+  <div class="case-wrap">
+    <div class="case-card" id="case-card">
+      <div class="case-label" id="case-label"></div>
+      <div class="case-text" id="case-text"></div>
+    </div>
+
+    <div class="strategy-grid" id="strategy-grid"></div>
+
+    <div class="case-controls">
+      <button id="case-check">Check Strategy</button>
+      <button id="case-next" class="secondary">Next Case</button>
+      <button id="case-reset" class="secondary">Restart Cases</button>
+      <button id="back-ladder" class="secondary">Back to Ladder</button>
+    </div>
+
+    <div class="case-score" id="case-score"></div>
+    <div class="case-result" id="case-result"></div>
+  </div>
+
+  <div class="footer">Tip: Pick the strategy that best fits the concept.</div>
+</section>
+      </div>
+    </div>
+
+    <script>
+      const CACHE_VERSION = "v1";
+      const conceptInput = document.getElementById("concept-input");
+      const loadButton = document.getElementById("load-content");
+      const forceRefreshEl = document.getElementById("force-refresh");
+      const statusText = document.getElementById("status-text");
+      const gameShell = document.getElementById("game-shell");
+
+      let rounds = [
+        {
+          question: "Which items are true properties of a good medium of exchange?",
+          hint: "Pick the signals: properties that make exchange smooth and trusted.",
+          signals: ["Widely accepted", "Divisible into smaller units", "Stable value over time"],
+          noise: [
+            "Looks valuable because it's shiny",
+            "Works only in one neighborhood",
+            "Requires barter alongside it"
+          ]
+        },
+        {
+          question: "Which actions would most likely reduce inflation pressure?",
+          hint: "Look for causes that reduce money chasing the same goods.",
+          signals: ["Reduce money supply growth", "Increase goods/services output"],
+          noise: [
+            "Print more notes to pay salaries",
+            "Remove all taxes permanently",
+            "Promise higher prices next year"
+          ]
+        }
+      ];
+
+      let roundIndex = 0;
+      let score = 0;
+      let streak = 0;
+      let selected = new Set();
+
+      const gameTitleEl = document.getElementById("game-title");
+      const gameSubtitleEl = document.getElementById("game-subtitle");
+      const roundEl = document.getElementById("round");
+      const scoreEl = document.getElementById("score");
+      const streakEl = document.getElementById("streak");
+      const questionEl = document.getElementById("question");
+      const hintEl = document.getElementById("hint");
+      const cardsEl = document.getElementById("cards");
+      const resultEl = document.getElementById("result");
+      const signalSection = document.getElementById("signal-section");
+      const ladderSection = document.getElementById("ladder-section");
+      const ladderQuestionEl = document.getElementById("ladder-question");
+      const ladderHintEl = document.getElementById("ladder-hint");
+      const ladderRungsEl = document.getElementById("ladder-rungs");
+      const ladderPiecesEl = document.getElementById("ladder-pieces");
+      const ladderResultEl = document.getElementById("ladder-result");
+      const swipeSection = document.getElementById("swipe-section");
+      const swipeCardEl = document.getElementById("swipe-card");
+      const swipeLabelEl = document.getElementById("swipe-label");
+      const swipeTextEl = document.getElementById("swipe-text");
+      const swipeScoreEl = document.getElementById("swipe-score");
+      const swipeResultEl = document.getElementById("swipe-result");
+      const caseSection = document.getElementById("case-section");
+      const caseTitleEl = document.getElementById("case-title");
+      const caseHintEl = document.getElementById("case-hint");
+      const caseCardEl = document.getElementById("case-card");
+      const caseLabelEl = document.getElementById("case-label");
+      const caseTextEl = document.getElementById("case-text");
+      const caseScoreEl = document.getElementById("case-score");
+      const caseResultEl = document.getElementById("case-result");
+      const strategyGridEl = document.getElementById("strategy-grid");
+
+      function shuffle(arr) {
+        return arr.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
+      }
+
+      function setHeader(title, subtitle) {
+        gameTitleEl.textContent = title;
+        gameSubtitleEl.textContent = subtitle;
+      }
+
+      function setStatus(text) {
+        statusText.textContent = text;
+        if (text) {
+          statusText.classList.remove("hidden");
+        } else {
+          statusText.classList.add("hidden");
+        }
+      }
+
+      function setGameVisible(isVisible) {
+        gameShell.classList.toggle("hidden", !isVisible);
+      }
+
+      function cacheKey(conceptId) {
+        return `signal_noise_${CACHE_VERSION}_${conceptId}`;
+      }
+
+      function applyGameData(payload) {
+        const uiSteps = payload.ui_steps || [];
+        const byStep = {};
+        uiSteps.forEach(step => {
+          if (step && step.step_no) {
+            byStep[step.step_no] = step;
+          }
+        });
+
+        const step1 = byStep[1] || {};
+        const step2 = byStep[2] || {};
+        const step3 = byStep[3] || {};
+        const step4 = byStep[4] || {};
+
+        if (!step1.rounds || step1.rounds.length === 0) {
+          setStatus("No game data found. Try force refresh.");
+          setGameVisible(false);
+          return false;
+        }
+
+        rounds = (step1.rounds || []).map(r => ({
+          question: r.question || "",
+          hint: "Pick the signals: properties that make exchange smooth and trusted.",
+          signals: (r.cards || []).filter(c => c.is_signal).map(c => c.text),
+          noise: (r.cards || []).filter(c => !c.is_signal).map(c => c.text)
+        }));
+
+        ladderRounds = (step2.rounds || []).map(r => ({
+          prompt: r.prompt || "",
+          hint: "Drag three correct rungs to complete the chain.",
+          fixed: r.fixed || [],
+          slots: r.slots || 0,
+          pieces: r.pieces || [],
+          answer: r.answer || []
+        }));
+
+        swipeDeck = (step3.cards || []).map(c => ({
+          text: c.text || "",
+          isFact: Boolean(c.is_fact)
+        }));
+
+        caseRounds = (step4.ui_questions || []).map((q, idx) => {
+          const strategies = (q.strategies || []).map((text, sIdx) => ({
+            id: `s${idx + 1}_${sIdx + 1}`,
+            text
+          }));
+          const answerId =
+            strategies.find(s => s.text === q.answer)?.id || (strategies[0]?.id || "");
+          return {
+            title: `Case ${idx + 1}`,
+            hint: "Pick the best strategy based on the concept.",
+            caseText: q.prompt || "",
+            strategies,
+            answer: answerId,
+            rationale: q.rationale || "Review the concept and choose the most aligned strategy."
+          };
+        });
+
+        roundIndex = 0;
+        score = 0;
+        streak = 0;
+        swipeIndex = 0;
+        swipeScore = 0;
+        caseIndex = 0;
+        caseScore = 0;
+
+        signalSection.classList.remove("hidden");
+        ladderSection.classList.add("hidden");
+        swipeSection.classList.add("hidden");
+        caseSection.classList.add("hidden");
+        setGameVisible(true);
+        render();
+        return true;
+      }
+
+      async function loadGame(conceptId, forceRefresh) {
+        if (!conceptId) {
+          setStatus("Enter a concept id first.");
+          return;
+        }
+        const key = cacheKey(conceptId);
+        if (!forceRefresh) {
+          const cached = localStorage.getItem(key);
+          if (cached) {
+            const ok = applyGameData(JSON.parse(cached));
+            if (ok) {
+              setStatus("Loaded from cache.");
+              return;
+            }
+            localStorage.removeItem(key);
+          }
+        }
+
+        setStatus("Generating content...");
+        try {
+          const res = await fetch(
+            `/api/game_loop?concept_id=${encodeURIComponent(conceptId)}&force_refresh=${forceRefresh ? 1 : 0}`
+          );
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            const msg = data.error || "Failed to generate content";
+            throw new Error(msg);
+          }
+          const ok = applyGameData(data);
+          if (ok) {
+            localStorage.setItem(key, JSON.stringify(data));
+            setStatus("Content ready.");
+          } else {
+            setStatus("Generated output was empty. Try force refresh.");
+          }
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : "Failed to generate content.";
+          setStatus(`Failed to generate content: ${msg}`);
+          setGameVisible(false);
+        }
+      }
+
+      function render() {
+        const round = rounds[roundIndex];
+        if (!round) {
+          questionEl.textContent = "No signal rounds available.";
+          hintEl.textContent = "Generate content to play.";
+          cardsEl.innerHTML = "";
+          return;
+        }
+        setHeader("Signal vs Noise", "Pick the signals. Ignore the noise.");
+        roundEl.textContent = roundIndex + 1;
+        scoreEl.textContent = score;
+        streakEl.textContent = streak;
+        questionEl.textContent = round.question;
+        hintEl.textContent = round.hint;
+        resultEl.textContent = "";
+        selected.clear();
+        cardsEl.innerHTML = "";
+
+        const allCards = shuffle([
+          ...round.signals.map(t => ({ text: t, type: "signal" })),
+          ...round.noise.map(t => ({ text: t, type: "noise" }))
+        ]);
+
+        allCards.forEach(card => {
+          const div = document.createElement("div");
+          div.className = "card";
+          div.innerHTML = `
+            <div class="text">${card.text}</div>
+          `;
+
+          div.addEventListener("click", () => {
+            const key = card.text;
+            if (selected.has(key)) {
+              selected.delete(key);
+              div.classList.remove("selected");
+            } else {
+              selected.add(key);
+              div.classList.add("selected");
+            }
+          });
+
+          cardsEl.appendChild(div);
+        });
+      }
+
+      function check() {
+        const round = rounds[roundIndex];
+        if (!round) {
+          resultEl.textContent = "No signals to check.";
+          return;
+        }
+        const correct = new Set(round.signals);
+        let hits = 0;
+        let misses = 0;
+
+        [...cardsEl.children].forEach(card => {
+          const text = card.querySelector(".text").textContent;
+          const isSelected = selected.has(text);
+          const isSignal = correct.has(text);
+
+          card.classList.remove("correct", "wrong");
+
+          if (isSelected && isSignal) {
+            hits++;
+            card.classList.add("correct");
+          } else if (isSelected && !isSignal) {
+            misses++;
+            card.classList.add("wrong");
+          }
+        });
+
+        if (hits === correct.size && misses === 0) {
+          streak += 1;
+          score += 10 + streak * 2;
+          resultEl.innerHTML = `Perfect scan. <strong>+${10 + streak * 2}</strong>`;
+        } else {
+          streak = 0;
+          score += Math.max(0, hits * 4 - misses * 2);
+          resultEl.innerHTML = `Signals found: <strong>${hits}</strong>. Noise clicked: <strong>${misses}</strong>.`;
+        }
+        scoreEl.textContent = score;
+        streakEl.textContent = streak;
+      }
+
+      let ladderRounds = [
+        {
+          prompt: "Complete the logic ladder: why does trust in a medium of exchange collapse?",
+          hint: "Drag three correct rungs to complete the chain.",
+          fixed: ["A new medium is introduced", "It is not widely accepted"],
+          slots: 3,
+          pieces: [
+            { id: "p1", text: "Merchants hesitate to accept it" },
+            { id: "p2", text: "Transactions slow down" },
+            { id: "p3", text: "Barter reappears in daily trade" },
+            { id: "p4", text: "Prices instantly drop everywhere" },
+            { id: "p5", text: "Everyone saves more than before" }
+          ],
+          answer: ["p1", "p2", "p3"]
+        }
+      ];
+
+      let ladderIndex = 0;
+
+      function renderLadder() {
+        const round = ladderRounds[ladderIndex];
+        if (!round) {
+          ladderQuestionEl.textContent = "No ladder rounds available.";
+          ladderHintEl.textContent = "Generate content to play.";
+          ladderRungsEl.innerHTML = "";
+          ladderPiecesEl.innerHTML = "";
+          return;
+        }
+        setHeader("Complete the Ladder", "Build the logic chain step by step.");
+        ladderQuestionEl.textContent = round.prompt;
+        ladderHintEl.textContent = round.hint;
+        ladderResultEl.textContent = "";
+        ladderRungsEl.innerHTML = "";
+        ladderPiecesEl.innerHTML = "";
+
+        for (let i = 0; i < round.slots; i++) {
+          const slot = document.createElement("div");
+          slot.className = "rung dropzone";
+          slot.dataset.slot = i;
+          slot.textContent = "Drop rung here";
+          slot.addEventListener("dragover", ev => ev.preventDefault());
+          slot.addEventListener("drop", ev => {
+            ev.preventDefault();
+            const pieceId = ev.dataTransfer.getData("text/plain");
+            const piece = document.querySelector(`[data-piece='${pieceId}']`);
+            if (!piece || slot.classList.contains("filled")) return;
+            const prev = piece.parentElement;
+            if (prev && prev.classList.contains("dropzone")) {
+              prev.classList.remove("filled");
+              prev.textContent = "Drop rung here";
+            }
+            slot.textContent = "";
+            slot.appendChild(piece);
+            slot.classList.add("filled");
+          });
+          ladderRungsEl.appendChild(slot);
+        }
+
+        round.fixed.forEach(text => {
+          const fixed = document.createElement("div");
+          fixed.className = "rung fixed";
+          fixed.textContent = text;
+          ladderRungsEl.appendChild(fixed);
+        });
+
+        round.pieces.forEach(piece => {
+          const div = document.createElement("div");
+          div.className = "piece";
+          div.textContent = piece.text;
+          div.draggable = true;
+          div.dataset.piece = piece.id;
+          div.addEventListener("dragstart", ev => {
+            ev.dataTransfer.setData("text/plain", piece.id);
+            div.classList.add("dragging");
+          });
+          div.addEventListener("dragend", () => div.classList.remove("dragging"));
+          ladderPiecesEl.appendChild(div);
+        });
+
+        ladderPiecesEl.addEventListener("dragover", ev => ev.preventDefault());
+        ladderPiecesEl.addEventListener("drop", ev => {
+          ev.preventDefault();
+          const pieceId = ev.dataTransfer.getData("text/plain");
+          const piece = document.querySelector(`[data-piece='${pieceId}']`);
+          if (piece) {
+            const prev = piece.parentElement;
+            if (prev && prev.classList.contains("dropzone")) {
+              prev.classList.remove("filled");
+              prev.textContent = "Drop rung here";
+            }
+            ladderPiecesEl.appendChild(piece);
+          }
+        });
+      }
+
+      function checkLadder() {
+        const round = ladderRounds[ladderIndex];
+        if (!round) {
+          ladderResultEl.textContent = "No ladder round available.";
+          return;
+        }
+        const slots = Array.from(document.querySelectorAll(".rung.dropzone"));
+        const chosen = slots.map(slot => {
+          const piece = slot.querySelector(".piece");
+          return piece ? piece.dataset.piece : null;
+        });
+        const correct = round.answer.every((id, idx) => chosen[idx] === id);
+        ladderResultEl.textContent = correct
+          ? "Ladder complete. Clean reasoning chain."
+          : "Not quite. The chain breaks somewhere.";
+      }
+
+      let swipeDeck = [
+        {
+          text: "If a medium of exchange is not widely accepted, transaction costs increase.",
+          isFact: true
+        },
+        {
+          text: "Inflation always helps savers because prices rise.",
+          isFact: false
+        },
+        {
+          text: "Higher divisibility can make a currency more practical for small purchases.",
+          isFact: true
+        },
+        {
+          text: "A currency with unstable value still works as a reliable store of value.",
+          isFact: false
+        },
+        {
+          text: "Increasing goods production can reduce inflation pressure if money supply stays constant.",
+          isFact: true
+        }
+      ];
+
+      let swipeIndex = 0;
+      let swipeScore = 0;
+      let swipeLocked = false;
+      let swipePointerStartX = 0;
+      let swipePointerDown = false;
+
+      function renderSwipe() {
+        setHeader("Fact or Friction", "Swipe to accept or reject each claim.");
+        const total = swipeDeck.length;
+        if (!total) {
+          swipeLabelEl.textContent = "No swipe deck";
+          swipeTextEl.textContent = "Generate content to play.";
+          swipeScoreEl.textContent = "";
+          swipeResultEl.textContent = "";
+          swipeCardEl.classList.remove("accept", "reject");
+          swipeLocked = true;
+          return;
+        }
+        if (swipeIndex >= total) {
+          swipeLabelEl.textContent = "Deck complete";
+          swipeTextEl.textContent = "Great job. You reached the end of this deck.";
+          swipeScoreEl.textContent = `Score: ${swipeScore} / ${total}`;
+          swipeResultEl.textContent = "Restart to play again or move to the case study.";
+          swipeCardEl.classList.remove("accept", "reject");
+          swipeLocked = true;
+          return;
+        }
+
+        const card = swipeDeck[swipeIndex];
+        swipeLabelEl.textContent = `Card ${swipeIndex + 1} of ${total}`;
+        swipeTextEl.textContent = card.text;
+        swipeScoreEl.textContent = `Score: ${swipeScore} / ${total}`;
+        swipeResultEl.textContent = "";
+        swipeCardEl.classList.remove("accept", "reject");
+        swipeLocked = false;
+      }
+
+      function handleSwipe(choice) {
+        if (swipeLocked) return;
+        const card = swipeDeck[swipeIndex];
+        const isCorrect = (choice === "fact") === card.isFact;
+        swipeLocked = true;
+        swipeCardEl.classList.remove("accept", "reject");
+        swipeCardEl.classList.add(choice === "fact" ? "accept" : "reject");
+        if (isCorrect) {
+          swipeScore += 1;
+          swipeResultEl.textContent = "Correct call.";
+        } else {
+          swipeResultEl.textContent = "Not quite. This one was the opposite.";
+        }
+
+        setTimeout(() => {
+          swipeIndex += 1;
+          renderSwipe();
+        }, 700);
+      }
+
+      swipeCardEl.addEventListener("pointerdown", event => {
+        swipePointerDown = true;
+        swipePointerStartX = event.clientX;
+      });
+
+      swipeCardEl.addEventListener("pointerup", event => {
+        if (!swipePointerDown) return;
+        swipePointerDown = false;
+        const delta = event.clientX - swipePointerStartX;
+        if (delta > 80) {
+          handleSwipe("fact");
+        } else if (delta < -80) {
+          handleSwipe("friction");
+        }
+      });
+
+      swipeCardEl.addEventListener("pointerleave", () => {
+        swipePointerDown = false;
+      });
+
+      let caseRounds = [
+        {
+          title: "Case 1: A town adopts a new local currency",
+          hint: "Pick the best strategy based on what makes exchange reliable.",
+          caseText:
+            "A town launches a new local token. Merchants are hesitant, and trades are slowing.",
+          strategies: [
+            { id: "s1", text: "Mandate the token for all taxes immediately." },
+            { id: "s2", text: "Increase acceptance by anchoring value and easing small transactions." },
+            { id: "s3", text: "Limit the token to a single marketplace to reduce confusion." },
+            { id: "s4", text: "Delay any guidance and let adoption happen naturally." }
+          ],
+          answer: "s2",
+          rationale: "Improving acceptance and divisibility tackles the core exchange friction."
+        },
+        {
+          title: "Case 2: Inflation spikes in a growing economy",
+          hint: "Pick the strategy that addresses the real cause, not the symptom.",
+          caseText:
+            "Prices are rising quickly while money supply growth outpaces production.",
+          strategies: [
+            { id: "s1", text: "Expand production capacity while slowing money supply growth." },
+            { id: "s2", text: "Raise wages uniformly to keep purchasing power equal." },
+            { id: "s3", text: "Encourage consumers to buy now before prices rise further." },
+            { id: "s4", text: "Freeze prices without changing supply conditions." }
+          ],
+          answer: "s1",
+          rationale: "Balancing money supply with output eases inflationary pressure."
+        }
+      ];
+
+      let caseIndex = 0;
+      let caseScore = 0;
+      let selectedStrategyId = null;
+      let caseChecked = false;
+
+      function renderCase() {
+        const total = caseRounds.length;
+        setHeader("Case Strategy", "Choose the best strategy based on the concept.");
+        caseResultEl.textContent = "";
+        strategyGridEl.innerHTML = "";
+        caseChecked = false;
+        selectedStrategyId = null;
+
+        if (!total) {
+          caseTitleEl.textContent = "No case studies available.";
+          caseHintEl.textContent = "Generate content to play.";
+          caseLabelEl.textContent = "";
+          caseTextEl.textContent = "";
+          caseScoreEl.textContent = "";
+          return;
+        }
+
+        if (caseIndex >= total) {
+          caseTitleEl.textContent = "All cases complete";
+          caseHintEl.textContent = "Restart to try again or revisit earlier sections.";
+          caseLabelEl.textContent = "Case closed";
+          caseTextEl.textContent = "You finished the decision set.";
+          caseScoreEl.textContent = `Score: ${caseScore} / ${total}`;
+          return;
+        }
+
+        const round = caseRounds[caseIndex];
+        caseTitleEl.textContent = round.title;
+        caseHintEl.textContent = round.hint;
+        caseLabelEl.textContent = `Case ${caseIndex + 1} of ${total}`;
+        caseTextEl.textContent = round.caseText;
+        caseScoreEl.textContent = `Score: ${caseScore} / ${total}`;
+
+        round.strategies.forEach(strategy => {
+          const card = document.createElement("div");
+          card.className = "strategy-card";
+          card.textContent = strategy.text;
+          card.dataset.strategy = strategy.id;
+          card.addEventListener("click", () => {
+            if (caseChecked) return;
+            selectedStrategyId = strategy.id;
+            [...strategyGridEl.children].forEach(el => el.classList.remove("selected"));
+            card.classList.add("selected");
+          });
+          strategyGridEl.appendChild(card);
+        });
+      }
+
+      function checkCase() {
+        if (caseChecked) return;
+        const round = caseRounds[caseIndex];
+        if (!selectedStrategyId) {
+          caseResultEl.textContent = "Pick one strategy first.";
+          return;
+        }
+
+        caseChecked = true;
+        const isCorrect = selectedStrategyId === round.answer;
+        if (isCorrect) {
+          caseScore += 1;
+          caseResultEl.textContent = "Correct. " + round.rationale;
+        } else {
+          caseResultEl.textContent = "Not quite. " + round.rationale;
+        }
+        caseScoreEl.textContent = `Score: ${caseScore} / ${caseRounds.length}`;
+
+        [...strategyGridEl.children].forEach(card => {
+          const id = card.dataset.strategy;
+          card.classList.remove("selected");
+          if (id === round.answer) {
+            card.classList.add("correct");
+          } else if (id === selectedStrategyId) {
+            card.classList.add("wrong");
+          }
+        });
+      }
+
+      function nextCase() {
+        caseIndex = Math.min(caseIndex + 1, caseRounds.length);
+        renderCase();
+      }
+
+      document.getElementById("check").addEventListener("click", check);
+      document.getElementById("next").addEventListener("click", () => {
+        if (!rounds.length) return;
+        roundIndex = (roundIndex + 1) % rounds.length;
+        render();
+      });
+      document.getElementById("reset").addEventListener("click", () => {
+        roundIndex = 0;
+        score = 0;
+        streak = 0;
+        render();
+      });
+
+      document.getElementById("check-ladder").addEventListener("click", checkLadder);
+      document.getElementById("reset-ladder").addEventListener("click", renderLadder);
+      document.getElementById("goto-ladder").addEventListener("click", () => {
+        signalSection.classList.add("hidden");
+        ladderSection.classList.remove("hidden");
+        renderLadder();
+      });
+      document.getElementById("back-signal").addEventListener("click", () => {
+        ladderSection.classList.add("hidden");
+        signalSection.classList.remove("hidden");
+        render();
+      });
+      document.getElementById("goto-swipe").addEventListener("click", () => {
+        ladderSection.classList.add("hidden");
+        swipeSection.classList.remove("hidden");
+        renderSwipe();
+      });
+      document.getElementById("back-ladder").addEventListener("click", () => {
+        swipeSection.classList.add("hidden");
+        ladderSection.classList.remove("hidden");
+        renderLadder();
+      });
+      document.getElementById("swipe-accept").addEventListener("click", () => handleSwipe("fact"));
+      document.getElementById("swipe-reject").addEventListener("click", () => handleSwipe("friction"));
+      document.getElementById("swipe-reset").addEventListener("click", () => {
+        swipeIndex = 0;
+        swipeScore = 0;
+        renderSwipe();
+      });
+      document.getElementById("goto-case").addEventListener("click", () => {
+        swipeSection.classList.add("hidden");
+        caseSection.classList.remove("hidden");
+        renderCase();
+      });
+      document.getElementById("back-swipe").addEventListener("click", () => {
+        caseSection.classList.add("hidden");
+        swipeSection.classList.remove("hidden");
+        renderSwipe();
+      });
+      document.getElementById("case-check").addEventListener("click", checkCase);
+      document.getElementById("case-next").addEventListener("click", nextCase);
+      document.getElementById("case-reset").addEventListener("click", () => {
+        caseIndex = 0;
+        caseScore = 0;
+        renderCase();
+      });
+
+      loadButton.addEventListener("click", () => {
+        loadGame(conceptInput.value.trim(), forceRefreshEl.checked);
+      });
+
+      render();
+    </script>
+  </body>
+</html>
+
+
